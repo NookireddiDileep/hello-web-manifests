@@ -4,6 +4,7 @@ metadata:
   name: hello-web
   labels:
     app: hello-web
+    access: external
 spec:
   replicas: 3
   selector:
@@ -13,10 +14,11 @@ spec:
     metadata:
       labels:
         app: hello-web        # the Service selects pods by this label
+        access: external
     spec:
       containers:
       - name: hello-web
-        image: registry.access.redhat.com/ubi9/httpd-24:latest
+        image: registry.access.redhat.com/ubi9/httpd-24:1-1797444050
         ports:
         - name: http
           containerPort: 8080 # UBI httpd listens on 8080 (non-root friendly)
