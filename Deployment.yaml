@@ -5,7 +5,7 @@ metadata:
   labels:
     app: hello-web
 spec:
-  replicas: 2
+  replicas: 3
   selector:
     matchLabels:
       app: hello-web          # must match the pod template labels below
@@ -22,8 +22,8 @@ spec:
           containerPort: 8080 # UBI httpd listens on 8080 (non-root friendly)
         resources:
           requests:
-            cpu: 50m
-            memory: 64Mi
+            cpu: 10m
+            memory: 50Mi
           limits:
             memory: 256Mi
         readinessProbe:
